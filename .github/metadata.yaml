@@ -1,0 +1,10 @@
+description: "Polarity (the positive/negative/neutral sign primitive) for Swift."
+topics:
+  - primitives
+  - polarity
+  - sign
+  - type-safety
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
