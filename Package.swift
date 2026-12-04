@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Polarity", targets: ["Polarity"]),
-
-        .library(name: "Polarity Foundation Integration", targets: ["Polarity Foundation Integration"]),
-        .library(name: "Polarity Test Support", targets: ["Polarity Test Support"]),
+        .library(name: "Polarity", targets: ["Polarity"])
     ],
     dependencies: [
         .package(
@@ -31,26 +28,11 @@ let package = Package(
             ],
             path: "Sources/Polarity"
         ),
-
-        .target(
-            name: "Polarity Foundation Integration",
-            dependencies: [
-                .target(name: "Polarity")
-            ],
-            path: "Sources/Polarity Foundation Integration"
-        ),
-        .target(
-            name: "Polarity Test Support",
-            dependencies: [
-                .target(name: "Polarity")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Polarity Tests",
             dependencies: [
                 .target(name: "Polarity"),
-                .target(name: "Polarity Test Support"),
+                .product(name: "Pair", package: "pair"),
             ],
             path: "Tests/Polarity Tests"
         ),
