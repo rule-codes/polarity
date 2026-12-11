@@ -29,6 +29,14 @@ extension `Polarity Tests`.`Polarity preserves binary opposites and paired value
     }
 
     @Test
+    func `! is the opposite and nothing more`() {
+        for polarity in Polarity.allCases {
+            #expect(!polarity == polarity.opposite)
+            #expect(!polarity == Polarity.opposite(of: polarity))
+        }
+    }
+
+    @Test
     func `Polarity Value typealias resolves through Pair`() {
         let value: Polarity.Value<Int> = Pair(.positive, 4)
         #expect(value.first == .positive)
