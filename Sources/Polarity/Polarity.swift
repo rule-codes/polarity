@@ -1,6 +1,6 @@
 public import Pair
 
-public enum Polarity: Sendable, Hashable, CaseIterable {
+@frozen public enum Polarity: Sendable, Hashable, CaseIterable {
 
     case positive
 
