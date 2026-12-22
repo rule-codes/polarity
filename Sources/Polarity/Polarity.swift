@@ -1,6 +1,6 @@
 public import Pair
 
-@frozen public enum Polarity: Sendable, Hashable, CaseIterable {
+@frozen public enum Polarity: Hashable, CaseIterable {
 
     case positive
 
@@ -26,15 +26,6 @@ extension Polarity {
     public static prefix func ! (value: Polarity) -> Polarity {
         value.opposite
     }
-}
-
-extension Polarity {
-    @inlinable
-    public var isPositive: Bool { self == .positive }
-
-    @inlinable
-    public var isNegative: Bool { self == .negative }
-
 }
 
 extension Polarity {
